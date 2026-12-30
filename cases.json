@@ -1,0 +1,134 @@
+[
+  {
+    "name": "Adjacent integers",
+    "source": "[9007199254740992, 9007199254740993]",
+    "expected": "[9007199254740992,9007199254740993]",
+    "key": "adjacent-integers"
+  },
+  {
+    "name": "Quoted identifier",
+    "source": "{ \"sku\": \"00017\", \"qty\": 17 }",
+    "expected": "{\"sku\":\"00017\",\"qty\":17}",
+    "key": "quoted-identifier"
+  },
+  {
+    "name": "Decimal scale",
+    "source": "{ \"total\": 123456789.1234567890 }",
+    "expected": "{\"total\":123456789.1234567890}",
+    "key": "decimal-scale"
+  },
+  {
+    "name": "Whitespace inside text",
+    "source": "[ \"two  spaces\", \"line\\nbreak\" ]",
+    "expected": "[\"two  spaces\",\"line\\nbreak\"]",
+    "key": "whitespace-inside-text"
+  },
+  {
+    "name": "Exact boundary",
+    "source": "[9007199254740991,9007199254740992]",
+    "expected": "[9007199254740991,9007199254740992]",
+    "key": "exact-boundary"
+  },
+  {
+    "name": "Larger integer",
+    "source": "{\"id\":18446744073709551615}",
+    "expected": "{\"id\":18446744073709551615}",
+    "key": "larger-integer"
+  },
+  {
+    "name": "Fraction",
+    "source": "[0.1,0.2,0.3]",
+    "expected": "[0.1,0.2,0.3]",
+    "key": "fraction"
+  },
+  {
+    "name": "Trailing zeros",
+    "source": "{\"price\":1.00}",
+    "expected": "{\"price\":1.00}",
+    "key": "trailing-zeros"
+  },
+  {
+    "name": "Scientific notation",
+    "source": "[1e-7,1e+21]",
+    "expected": "[1e-7,1e+21]",
+    "key": "scientific-notation"
+  },
+  {
+    "name": "Negative zero",
+    "source": "[-0,0]",
+    "expected": "[-0,0]",
+    "key": "negative-zero"
+  },
+  {
+    "name": "Very small number",
+    "source": "[1e-400]",
+    "expected": "[1e-400]",
+    "key": "very-small-number"
+  },
+  {
+    "name": "Quoted big integer",
+    "source": "{\"id\":\"18446744073709551615\"}",
+    "expected": "{\"id\":\"18446744073709551615\"}",
+    "key": "quoted-big-integer"
+  },
+  {
+    "name": "Safe limit",
+    "source": "[9007199254740991]",
+    "key": "safe-limit"
+  },
+  {
+    "name": "Adjacent negative IDs",
+    "source": "[-9007199254740992,-9007199254740993]",
+    "key": "adjacent-negative-ids"
+  },
+  {
+    "name": "Adjacent unsigned IDs",
+    "source": "[18446744073709551614,18446744073709551615]",
+    "key": "adjacent-unsigned-ids"
+  },
+  {
+    "name": "Quoted pair",
+    "source": "[\"9007199254740992\",\"9007199254740993\"]",
+    "key": "quoted-pair"
+  },
+  {
+    "name": "Signed limit",
+    "source": "[9223372036854775807]",
+    "key": "signed-limit"
+  },
+  {
+    "name": "Signed minimum",
+    "source": "[-9223372036854775808]",
+    "key": "signed-minimum"
+  },
+  {
+    "name": "Exponent integer",
+    "source": "[9007199254740993e0]",
+    "key": "exponent-integer"
+  },
+  {
+    "name": "High precision",
+    "source": "[0.10000000000000001]",
+    "key": "high-precision"
+  },
+  {
+    "name": "Subnormal",
+    "source": "[5e-324]",
+    "key": "subnormal"
+  },
+  {
+    "name": "Decimal padding",
+    "source": "[123.4500]",
+    "key": "decimal-padding"
+  },
+  {
+    "name": "Account code",
+    "source": "{\"account\":\"000071\"}",
+    "key": "account-code"
+  },
+  {
+    "name": "Nested orders",
+    "source": "{\"orders\":[{\"id\":9007199254740993},{\"id\":9007199254740992}]}",
+    "key": "nested-orders"
+  }
+]

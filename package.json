@@ -1,0 +1,17 @@
+{
+  "name": "vibekit-json-precision",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "test": "node verify.mjs",
+    "compare": "node compare.mjs"
+  },
+  "dependencies": {
+    "lossless-json": "4.3.4"
+  }
+}

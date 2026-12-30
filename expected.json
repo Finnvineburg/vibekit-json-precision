@@ -1,0 +1,430 @@
+{
+  "columns": [
+    "JavaScript",
+    "Python",
+    "Ruby",
+    "lossless-json"
+  ],
+  "rows": [
+    {
+      "name": "Adjacent integers",
+      "source": "[9007199254740992, 9007199254740993]",
+      "expected": "[9007199254740992,9007199254740993]",
+      "key": "adjacent-integers",
+      "cells": [
+        "Collision",
+        "Exact",
+        "Exact",
+        "Exact"
+      ],
+      "outputs": [
+        "[9007199254740992,9007199254740992]",
+        "[9007199254740992,9007199254740993]",
+        "[9007199254740992,9007199254740993]",
+        "[9007199254740992,9007199254740993]"
+      ]
+    },
+    {
+      "name": "Quoted identifier",
+      "source": "{ \"sku\": \"00017\", \"qty\": 17 }",
+      "expected": "{\"sku\":\"00017\",\"qty\":17}",
+      "key": "quoted-identifier",
+      "cells": [
+        "Exact",
+        "Exact",
+        "Exact",
+        "Exact"
+      ],
+      "outputs": [
+        "{\"sku\":\"00017\",\"qty\":17}",
+        "{\"sku\":\"00017\",\"qty\":17}",
+        "{\"sku\":\"00017\",\"qty\":17}",
+        "{\"sku\":\"00017\",\"qty\":17}"
+      ]
+    },
+    {
+      "name": "Decimal scale",
+      "source": "{ \"total\": 123456789.1234567890 }",
+      "expected": "{\"total\":123456789.1234567890}",
+      "key": "decimal-scale",
+      "cells": [
+        "Rounding",
+        "Rounding",
+        "Rounding",
+        "Exact"
+      ],
+      "outputs": [
+        "{\"total\":123456789.12345679}",
+        "{\"total\":123456789.12345679}",
+        "{\"total\":123456789.12345679}",
+        "{\"total\":123456789.1234567890}"
+      ]
+    },
+    {
+      "name": "Whitespace inside text",
+      "source": "[ \"two  spaces\", \"line\\nbreak\" ]",
+      "expected": "[\"two  spaces\",\"line\\nbreak\"]",
+      "key": "whitespace-inside-text",
+      "cells": [
+        "Exact",
+        "Exact",
+        "Exact",
+        "Exact"
+      ],
+      "outputs": [
+        "[\"two  spaces\",\"line\\nbreak\"]",
+        "[\"two  spaces\",\"line\\nbreak\"]",
+        "[\"two  spaces\",\"line\\nbreak\"]",
+        "[\"two  spaces\",\"line\\nbreak\"]"
+      ]
+    },
+    {
+      "name": "Exact boundary",
+      "source": "[9007199254740991,9007199254740992]",
+      "expected": "[9007199254740991,9007199254740992]",
+      "key": "exact-boundary",
+      "cells": [
+        "Exact",
+        "Exact",
+        "Exact",
+        "Exact"
+      ],
+      "outputs": [
+        "[9007199254740991,9007199254740992]",
+        "[9007199254740991,9007199254740992]",
+        "[9007199254740991,9007199254740992]",
+        "[9007199254740991,9007199254740992]"
+      ]
+    },
+    {
+      "name": "Larger integer",
+      "source": "{\"id\":18446744073709551615}",
+      "expected": "{\"id\":18446744073709551615}",
+      "key": "larger-integer",
+      "cells": [
+        "Rounding",
+        "Exact",
+        "Exact",
+        "Exact"
+      ],
+      "outputs": [
+        "{\"id\":18446744073709552000}",
+        "{\"id\":18446744073709551615}",
+        "{\"id\":18446744073709551615}",
+        "{\"id\":18446744073709551615}"
+      ]
+    },
+    {
+      "name": "Fraction",
+      "source": "[0.1,0.2,0.3]",
+      "expected": "[0.1,0.2,0.3]",
+      "key": "fraction",
+      "cells": [
+        "Exact",
+        "Exact",
+        "Exact",
+        "Exact"
+      ],
+      "outputs": [
+        "[0.1,0.2,0.3]",
+        "[0.1,0.2,0.3]",
+        "[0.1,0.2,0.3]",
+        "[0.1,0.2,0.3]"
+      ]
+    },
+    {
+      "name": "Trailing zeros",
+      "source": "{\"price\":1.00}",
+      "expected": "{\"price\":1.00}",
+      "key": "trailing-zeros",
+      "cells": [
+        "Spelling",
+        "Spelling",
+        "Spelling",
+        "Exact"
+      ],
+      "outputs": [
+        "{\"price\":1}",
+        "{\"price\":1.0}",
+        "{\"price\":1.0}",
+        "{\"price\":1.00}"
+      ]
+    },
+    {
+      "name": "Scientific notation",
+      "source": "[1e-7,1e+21]",
+      "expected": "[1e-7,1e+21]",
+      "key": "scientific-notation",
+      "cells": [
+        "Exact",
+        "Spelling",
+        "Spelling",
+        "Exact"
+      ],
+      "outputs": [
+        "[1e-7,1e+21]",
+        "[1e-07,1e+21]",
+        "[1.0e-07,1.0e+21]",
+        "[1e-7,1e+21]"
+      ]
+    },
+    {
+      "name": "Negative zero",
+      "source": "[-0,0]",
+      "expected": "[-0,0]",
+      "key": "negative-zero",
+      "cells": [
+        "Zero sign",
+        "Zero sign",
+        "Zero sign",
+        "Exact"
+      ],
+      "outputs": [
+        "[0,0]",
+        "[0,0]",
+        "[0,0]",
+        "[-0,0]"
+      ]
+    },
+    {
+      "name": "Very small number",
+      "source": "[1e-400]",
+      "expected": "[1e-400]",
+      "key": "very-small-number",
+      "cells": [
+        "Underflow",
+        "Underflow",
+        "Underflow",
+        "Exact"
+      ],
+      "outputs": [
+        "[0]",
+        "[0.0]",
+        "[0.0]",
+        "[1e-400]"
+      ]
+    },
+    {
+      "name": "Quoted big integer",
+      "source": "{\"id\":\"18446744073709551615\"}",
+      "expected": "{\"id\":\"18446744073709551615\"}",
+      "key": "quoted-big-integer",
+      "cells": [
+        "Exact",
+        "Exact",
+        "Exact",
+        "Exact"
+      ],
+      "outputs": [
+        "{\"id\":\"18446744073709551615\"}",
+        "{\"id\":\"18446744073709551615\"}",
+        "{\"id\":\"18446744073709551615\"}",
+        "{\"id\":\"18446744073709551615\"}"
+      ]
+    },
+    {
+      "name": "Safe limit",
+      "source": "[9007199254740991]",
+      "key": "safe-limit",
+      "cells": [
+        "Exact",
+        "Exact",
+        "Exact",
+        "Exact"
+      ],
+      "outputs": [
+        "[9007199254740991]",
+        "[9007199254740991]",
+        "[9007199254740991]",
+        "[9007199254740991]"
+      ]
+    },
+    {
+      "name": "Adjacent negative IDs",
+      "source": "[-9007199254740992,-9007199254740993]",
+      "key": "adjacent-negative-ids",
+      "cells": [
+        "Collision",
+        "Exact",
+        "Exact",
+        "Exact"
+      ],
+      "outputs": [
+        "[-9007199254740992,-9007199254740992]",
+        "[-9007199254740992,-9007199254740993]",
+        "[-9007199254740992,-9007199254740993]",
+        "[-9007199254740992,-9007199254740993]"
+      ]
+    },
+    {
+      "name": "Adjacent unsigned IDs",
+      "source": "[18446744073709551614,18446744073709551615]",
+      "key": "adjacent-unsigned-ids",
+      "cells": [
+        "Collision",
+        "Exact",
+        "Exact",
+        "Exact"
+      ],
+      "outputs": [
+        "[18446744073709552000,18446744073709552000]",
+        "[18446744073709551614,18446744073709551615]",
+        "[18446744073709551614,18446744073709551615]",
+        "[18446744073709551614,18446744073709551615]"
+      ]
+    },
+    {
+      "name": "Quoted pair",
+      "source": "[\"9007199254740992\",\"9007199254740993\"]",
+      "key": "quoted-pair",
+      "cells": [
+        "Exact",
+        "Exact",
+        "Exact",
+        "Exact"
+      ],
+      "outputs": [
+        "[\"9007199254740992\",\"9007199254740993\"]",
+        "[\"9007199254740992\",\"9007199254740993\"]",
+        "[\"9007199254740992\",\"9007199254740993\"]",
+        "[\"9007199254740992\",\"9007199254740993\"]"
+      ]
+    },
+    {
+      "name": "Signed limit",
+      "source": "[9223372036854775807]",
+      "key": "signed-limit",
+      "cells": [
+        "Rounding",
+        "Exact",
+        "Exact",
+        "Exact"
+      ],
+      "outputs": [
+        "[9223372036854776000]",
+        "[9223372036854775807]",
+        "[9223372036854775807]",
+        "[9223372036854775807]"
+      ]
+    },
+    {
+      "name": "Signed minimum",
+      "source": "[-9223372036854775808]",
+      "key": "signed-minimum",
+      "cells": [
+        "Rounding",
+        "Exact",
+        "Exact",
+        "Exact"
+      ],
+      "outputs": [
+        "[-9223372036854776000]",
+        "[-9223372036854775808]",
+        "[-9223372036854775808]",
+        "[-9223372036854775808]"
+      ]
+    },
+    {
+      "name": "Exponent integer",
+      "source": "[9007199254740993e0]",
+      "key": "exponent-integer",
+      "cells": [
+        "Rounding",
+        "Rounding",
+        "Rounding",
+        "Exact"
+      ],
+      "outputs": [
+        "[9007199254740992]",
+        "[9007199254740992.0]",
+        "[9.007199254740992e+15]",
+        "[9007199254740993e0]"
+      ]
+    },
+    {
+      "name": "High precision",
+      "source": "[0.10000000000000001]",
+      "key": "high-precision",
+      "cells": [
+        "Rounding",
+        "Rounding",
+        "Rounding",
+        "Exact"
+      ],
+      "outputs": [
+        "[0.1]",
+        "[0.1]",
+        "[0.1]",
+        "[0.10000000000000001]"
+      ]
+    },
+    {
+      "name": "Subnormal",
+      "source": "[5e-324]",
+      "key": "subnormal",
+      "cells": [
+        "Exact",
+        "Exact",
+        "Spelling",
+        "Exact"
+      ],
+      "outputs": [
+        "[5e-324]",
+        "[5e-324]",
+        "[5.0e-324]",
+        "[5e-324]"
+      ]
+    },
+    {
+      "name": "Decimal padding",
+      "source": "[123.4500]",
+      "key": "decimal-padding",
+      "cells": [
+        "Spelling",
+        "Spelling",
+        "Spelling",
+        "Exact"
+      ],
+      "outputs": [
+        "[123.45]",
+        "[123.45]",
+        "[123.45]",
+        "[123.4500]"
+      ]
+    },
+    {
+      "name": "Account code",
+      "source": "{\"account\":\"000071\"}",
+      "key": "account-code",
+      "cells": [
+        "Exact",
+        "Exact",
+        "Exact",
+        "Exact"
+      ],
+      "outputs": [
+        "{\"account\":\"000071\"}",
+        "{\"account\":\"000071\"}",
+        "{\"account\":\"000071\"}",
+        "{\"account\":\"000071\"}"
+      ]
+    },
+    {
+      "name": "Nested orders",
+      "source": "{\"orders\":[{\"id\":9007199254740993},{\"id\":9007199254740992}]}",
+      "key": "nested-orders",
+      "cells": [
+        "Collision",
+        "Exact",
+        "Exact",
+        "Exact"
+      ],
+      "outputs": [
+        "{\"orders\":[{\"id\":9007199254740992},{\"id\":9007199254740992}]}",
+        "{\"orders\":[{\"id\":9007199254740993},{\"id\":9007199254740992}]}",
+        "{\"orders\":[{\"id\":9007199254740993},{\"id\":9007199254740992}]}",
+        "{\"orders\":[{\"id\":9007199254740993},{\"id\":9007199254740992}]}"
+      ]
+    }
+  ]
+}
